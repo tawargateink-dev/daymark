@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DayMark{% endblock %} — big-button daily checklist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="font-{{ font_size }}">
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">DM</span>
+      <div><h1>DayMark</h1><p>One tap at a time.</p></div>
+    </div>
+    <nav class="topnav">
+      <a class="{{ 'active' if request.endpoint == 'index' }}" href="{{ url_for('index') }}">Today</a>
+      <a class="{{ 'active' if request.endpoint == 'setup' }}" href="{{ url_for('setup') }}">Setup</a>
+      <a class="{{ 'active' if request.endpoint == 'settings' }}" href="{{ url_for('settings') }}">Edit list</a>
+      <a class="{{ 'active' if request.endpoint == 'history' }}" href="{{ url_for('history') }}">History</a>
+      <a class="{{ 'active' if request.endpoint == 'pro' }}" href="{{ url_for('pro') }}">Pro</a>
+      <a href="{{ url_for('export_csv') }}">↓ CSV</a>
+      <a href="{{ url_for('report_pdf') }}">↓ PDF</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flashes">
+        {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% if not setup_done and request.endpoint != 'setup' %}
+    <div class="banner">Welcome. <a href="{{ url_for('setup') }}">Finish the 1-minute setup</a> to choose your list.</div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>
+    <span>DayMark v{{ version }} · your list stays on this computer</span>
+    <span>No account · no upload · no telemetry</span>
+  </footer>
+</div>
+</body>
+</html>

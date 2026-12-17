@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+*.sqlite3
+*.csv
+*.log
+.env
+.env.*
+.DS_Store
+.vercel
+export/
+daymark-keys.csv

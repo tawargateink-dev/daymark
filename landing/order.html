@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order DayMark Pro — manual payment</title>
+  <meta name="description" content="Buy DayMark Pro with PayPal, bank transfer, Cash Plus, or USDT. No card or Stripe needed.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="mark">DM</span> DayMark</a>
+  <nav>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a class="btn btn-small ghost" href="index.html">Back to site</a>
+  </nav>
+</header>
+
+<main>
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow">MANUAL PAYMENT</span>
+      <h2>Order Pro — $19 once</h2>
+      <p>Card payment goes through Gumroad. If that doesn't work where you are, pay with one of the methods below and I'll email your license key by hand. Same product, same price, no account needed.</p>
+    </div>
+
+    <div class="order-grid">
+      <div>
+        <h3 class="order-step">1 · Choose how to pay</h3>
+
+        <div class="notice" id="setupNotice" style="display:none">
+          <strong>Seller note:</strong> no payment methods are enabled yet. Add your Gumroad link or manual details in <code>landing/config.js</code>.
+        </div>
+
+        <article class="pay-method" data-fields="buyPro">
+          <div class="pay-head">
+            <h4>Card via Gumroad</h4>
+            <span class="tag">Recommended</span>
+          </div>
+          <p>Fastest and automatic. You get the key straight away.</p>
+          <a class="btn primary btn-small" data-buy="pro" href="#">Pay $19 with card</a>
+        </article>
+
+        <article class="pay-method" data-fields="paypal">
+          <div class="pay-head"><h4>PayPal</h4></div>
+          <p>Send $19 as a friends-and-family payment (or add 3% if you use goods-and-services).</p>
+          <div class="pay-detail">
+            <code data-value="paypal"></code>
+            <button class="copy-btn" data-copy="paypal" type="button">Copy</button>
+          </div>
+        </article>
+
+        <article class="pay-method" data-fields="bankName,bankAccount,bankRib">
+          <div class="pay-head"><h4>Bank transfer</h4></div>
+          <p>Transfer $19 (or the MAD equivalent) to the account below.</p>
+          <div class="pay-detail">
+            <code data-value="bankName"></code>
+            <button class="copy-btn" data-copy="bankName" type="button">Copy</button>
+          </div>
+          <div class="pay-detail">
+            <code data-value="bankAccount"></code>
+            <button class="copy-btn" data-copy="bankAccount" type="button">Copy</button>
+          </div>
+          <div class="pay-detail">
+            <code data-value="bankRib"></code>
+            <button class="copy-btn" data-copy="bankRib" type="button">Copy</button>
+          </div>
+        </article>
+
+        <article class="pay-method" data-fields="cashPlus">
+          <div class="pay-head"><h4>Cash Plus / Wafacash</h4></div>
+          <p>Send cash to this number in Morocco, then message me the receipt.</p>
+          <div class="pay-detail">
+            <code data-value="cashPlus"></code>
+            <button class="copy-btn" data-copy="cashPlus" type="button">Copy</button>
+          </div>
+        </article>
+
+        <article class="pay-method" data-fields="usdt">
+          <div class="pay-head"><h4>USDT (crypto)</h4></div>
+          <p>Send 19 USDT on the network shown below, then send me the transaction hash.</p>
+          <div class="pay-detail">
+            <code data-value="usdt"></code>
+            <button class="copy-btn" data-copy="usdt" type="button">Copy</button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="panel order-panel">
+        <h3 class="order-step">2 · Send proof</h3>
+        <p>After paying, message me with:</p>
+        <ul class="proof-list">
+          <li>the email address you want the key sent to</li>
+          <li>a screenshot or receipt of the payment</li>
+          <li>which method you used</li>
+        </ul>
+        <a class="btn primary wide" id="emailProof" href="#">Email the details</a>
+        <a class="btn ghost wide" id="whatsappProof" href="#">Message on WhatsApp</a>
+        <p class="micro">Prefer plain email? Write to <a id="supportEmail" href="#">the support address</a>.</p>
+
+        <h3 class="order-step">3 · Get your key</h3>
+        <p>I'll reply with a <code>DM-PRO-...</code> key, normally within 24 hours. Paste it into the <strong>Pro</strong> tab of the app. It unlocks instantly — no online activation, no license server.</p>
+
+        <div class="notice">
+          <strong>14-day refund.</strong> If it isn't what you expected, email within 14 days and I'll refund you. The free version keeps working either way.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <span class="eyebrow">QUESTIONS</span>
+      <h2>Before you pay</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Why isn't there a checkout button?</summary>
+        <p>Most payment platforms need Stripe, which isn't available everywhere. Gumroad works from Morocco and pays out in MAD. The methods above are a manual fallback with the same product and price.</p>
+      </details>
+      <details>
+        <summary>Is a manual key slower?</summary>
+        <p>Yes — Gumroad is instant, manual payments need me to check the payment and send the key, usually within 24 hours. The key itself is identical.</p>
+      </details>
+      <details>
+        <summary>Can I use the key on two computers?</summary>
+        <p>Yes. There's no activation limit. The key is yours — please don't post it publicly.</p>
+      </details>
+      <details>
+        <summary>Is this a medical device?</summary>
+        <p>No. DayMark is a simple routine reminder, not a medical tool. Always follow your doctor's advice for medicines and care.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong>DayMark</strong>
+    <span>Big-button daily checklists for older adults and their families.</span>
+  </div>
+  <nav>
+    <a href="index.html">Back to the site</a>
+    <a data-link="github" href="#">Source code</a>
+  </nav>
+  <small>MIT licensed core. Built with care.</small>
+</footer>
+
+<script>
+(function () {
+  var cfg = window.DAYMARK_CONFIG || {};
+  var manual = cfg.manual || {};
+
+  function isPlaceholder(value) {
+    return !value || String(value).indexOf('PLACEHOLDER') === 0;
+  }
+
+  function valueOf(key) {
+    if (key === 'buyPro') return cfg.buyPro;
+    return manual[key];
+  }
+
+  // Wire the Gumroad / Pro buttons. If Gumroad isn't set yet, leave them
+  // pointing at this order page rather than a dead link.
+  document.querySelectorAll('[data-buy]').forEach(function (element) {
+    if (!isPlaceholder(cfg.buyPro)) element.setAttribute('href', cfg.buyPro);
+  });
+
+  // Show only the payment methods that have actually been configured.
+  var shownMethods = 0;
+  document.querySelectorAll('.pay-method').forEach(function (card) {
+    var fields = (card.getAttribute('data-fields') || '').split(',');
+    var available = fields.some(function (key) { return !isPlaceholder(valueOf(key)); });
+    if (available) shownMethods += 1;
+    else card.style.display = 'none';
+  });
+  if (shownMethods === 0) {
+    document.getElementById('setupNotice').style.display = 'block';
+  }
+
+  document.querySelectorAll('[data-value]').forEach(function (node) {
+    node.textContent = valueOf(node.getAttribute('data-value')) || '';
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var text = valueOf(button.getAttribute('data-copy')) || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        setTimeout(function () { button.textContent = 'Copy'; }, 1400);
+      }
+    });
+  });
+
+  var subject = encodeURIComponent('DayMark Pro payment proof');
+  var body = encodeURIComponent(
+    'Hi,\n\nI paid $19 for DayMark Pro.\n\n' +
+    'Email for the key: [your email]\n' +
+    'Payment method: [e.g. PayPal / bank / Cash Plus / USDT]\n' +
+    'Payment reference or receipt: [paste or attach]\n\nThanks!'
+  );
+  if (!isPlaceholder(cfg.email)) {
+    var email = document.getElementById('emailProof');
+    email.setAttribute('href', 'mailto:' + cfg.email + '?subject=' + subject + '&body=' + body);
+    var support = document.getElementById('supportEmail');
+    support.setAttribute('href', 'mailto:' + cfg.email);
+    support.textContent = cfg.email;
+  } else {
+    document.getElementById('emailProof').style.display = 'none';
+  }
+
+  if (!isPlaceholder(manual.whatsapp)) {
+    var number = String(manual.whatsapp).replace(/[^0-9]/g, '');
+    var text = encodeURIComponent('Hi, I paid $19 for DayMark Pro. My email for the key is: ');
+    document.getElementById('whatsappProof').setAttribute(
+      'href', 'https://wa.me/' + number + '?text=' + text
+    );
+  } else {
+    document.getElementById('whatsappProof').style.display = 'none';
+  }
+
+  document.querySelectorAll('[data-link]').forEach(function (element) {
+    var value = cfg[element.getAttribute('data-link')];
+    if (!isPlaceholder(value)) element.setAttribute('href', value);
+  });
+})();
+</script>
+</body>
+</html>

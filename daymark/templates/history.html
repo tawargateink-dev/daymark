@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h2>Your last 30 days</h2>
+<p class="sub">A day counts as complete when every visible task is ticked.</p>
+
+<div class="stat-row">
+  <div class="stat"><span>Current streak</span><strong>{{ streak }}</strong><small>day{{ '' if streak == 1 else 's' }}</small></div>
+  <div class="stat"><span>Full days (30d)</span><strong>{{ history|selectattr('full')|list|length }}</strong><small>of 30</small></div>
+  <div class="stat"><span>Tasks on list</span><strong>{{ total }}</strong><small>visible</small></div>
+</div>
+
+<table class="history">
+  <thead><tr><th>Day</th><th>Tasks done</th><th>Result</th></tr></thead>
+  <tbody>
+  {% for item in history|reverse %}
+    <tr class="{{ 'full' if item['full'] }}">
+      <td>{{ item['day'] }}</td>
+      <td>{{ item['done'] }} / {{ item['total'] }}</td>
+      <td>{% if item['full'] %}All done{% elif item['total'] == 0 %}No tasks{% else %}Keep going{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p class="fine">Want a copy? <a href="{{ url_for('export_csv') }}">Download the CSV</a> or <a href="{{ url_for('report_pdf') }}">print the PDF sheet</a>.</p>
+{% endblock %}

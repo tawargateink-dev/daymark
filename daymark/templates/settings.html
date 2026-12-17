@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Edit list{% endblock %}
+{% block content %}
+<h2>Edit your list</h2>
+<p class="sub">Add tasks, change the words, or move them up and down.</p>
+
+<div class="two-col">
+  <form method="post" class="card">
+    <input type="hidden" name="action" value="add">
+    <h3>Add a task</h3>
+    <label>What needs doing?<br><input name="name" placeholder="e.g. Take morning medicines"></label>
+    <label>When?<br>
+      <select name="slot">
+        <option value="morning">Morning</option>
+        <option value="afternoon">Afternoon</option>
+        <option value="evening">Evening</option>
+        <option value="anytime" selected>Anytime</option>
+      </select>
+    </label>
+    <label>Small reminder (optional)<br><input name="note" placeholder="e.g. Check the pill box"></label>
+    <button class="btn primary" type="submit">Add task</button>
+  </form>
+
+  <form method="post" class="card">
+    <input type="hidden" name="action" value="font">
+    <h3>Text size</h3>
+    <label><input type="radio" name="font_size" value="large" {{ 'checked' if font_size == 'large' }}> Large</label>
+    <label><input type="radio" name="font_size" value="xlarge" {{ 'checked' if font_size == 'xlarge' }}> Extra large</label>
+    <label><input type="radio" name="font_size" value="normal" {{ 'checked' if font_size == 'normal' }}> Normal</label>
+    <button class="btn" type="submit">Save size</button>
+
+  </form>
+
+  <form method="post" class="card">
+    <input type="hidden" name="action" value="name">
+    <h3>Your name</h3>
+    <input name="name" value="{{ owner }}" placeholder="Optional">
+    <button class="btn" type="submit">Save name</button>
+  </form>
+</div>
+
+<form method="post" class="card">
+  <input type="hidden" name="action" value="save">
+  <h3>Your tasks</h3>
+  {% for task in tasks %}
+    <div class="edit-row">
+      <input name="name__{{ task['id'] }}" value="{{ task['name'] }}" aria-label="Task name">
+      <select name="slot__{{ task['id'] }}" aria-label="Time of day">
+        {% for slot in slots %}
+          <option value="{{ slot }}" {{ 'selected' if task['slot'] == slot }}>{{ slot|capitalize }}</option>
+        {% endfor %}
+      </select>
+      <input name="note__{{ task['id'] }}" value="{{ task['note'] }}" placeholder="reminder" aria-label="Reminder">
+      <label class="check"><input type="checkbox" name="active__{{ task['id'] }}" {{ 'checked' if task['active'] }}> show</label>
+    </div>
+  {% else %}
+    <p>No tasks yet. Add one above.</p>
+  {% endfor %}
+  <button class="btn primary" type="submit">Save all changes</button>
+</form>
+
+<div class="row-actions">
+  {% for task in tasks %}
+    <form method="post">
+      <input type="hidden" name="id" value="{{ task['id'] }}">
+      <button class="btn small" name="action" value="up" title="Move up">↑</button>
+      <button class="btn small" name="action" value="down" title="Move down">↓</button>
+      <button class="btn small danger" name="action" value="delete" title="Remove">Remove {{ task['name'][:18] }}</button>
+    </form>
+  {% endfor %}
+</div>
+
+<form method="post" class="card danger-zone">
+  <input type="hidden" name="action" value="reset">
+  <h3>Start over</h3>
+  <p>Put back the full starter list. This removes your tasks and tick history.</p>
+  <label><input type="checkbox" name="confirm" value="yes"> Yes, I understand</label>
+  <button class="btn danger" type="submit">Reset list</button>
+</form>
+{% endblock %}

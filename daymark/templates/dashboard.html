@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Today{% endblock %}
+{% block content %}
+
+<div class="today-head">
+  <div>
+    <span class="eyebrow">TODAY</span>
+    <h2>{{ day }}</h2>
+    <p class="sub">{% if owner %}Hello {{ owner }}. {% endif %}Tap a big button when it's done. Tap again to undo.</p>
+  </div>
+  <div class="progress-card">
+    <div class="progress-number">{{ done_count }} / {{ total }}</div>
+    <div class="progress-bar"><span style="width: {{ (done_count / total * 100) if total else 0 }}%"></span></div>
+    <div class="streak">Streak: <strong>{{ streak }}</strong> day{{ '' if streak == 1 else 's' }}</div>
+  </div>
+</div>
+
+{% if query %}
+  <p class="dayback"><a href="{{ url_for('index') }}">← Back to today</a></p>
+{% endif %}
+
+{% if not tasks %}
+  <div class="empty">
+    <h3>No tasks yet</h3>
+    <p>Choose a ready-made list in setup, or add your own in “Edit list”.</p>
+    <a class="btn primary" href="{{ url_for('setup') }}">Start setup</a>
+  </div>
+{% else %}
+  {% for slot, items in by_slot.items() if items %}
+    <section class="slot">
+      <h3>{{ slot|capitalize }}</h3>
+      <div class="task-grid">
+        {% for task in items %}
+          <form method="post" action="{{ url_for('toggle', task_id=task['id']) }}{{ query }}">
+            <button class="task {{ 'done' if task['done'] }}" type="submit">
+              <span class="tick">{{ '✓' if task['done'] else '' }}</span>
+              <span class="task-name">{{ task['name'] }}</span>
+              {% if task['note'] %}<span class="task-note">{{ task['note'] }}</span>{% endif %}
+            </button>
+          </form>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% endif %}
+
+<div class="week">
+  <h3>Last 7 days</h3>
+  <div class="week-row">
+    {% for item in history %}
+      <div class="day {{ 'full' if item['full'] }}">
+        <strong>{{ item['day'][-2:] }}</strong>
+        <span>{{ item['done'] }}/{{ item['total'] }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="pro-note">
+  {% if pro %}
+    <strong>Pro is active.</strong> Print the <a href="{{ url_for('report_pdf') }}{{ query }}">full sheet</a>, grab <a href="{{ url_for('cards_pdf') }}">task cards</a>, or email a weekly summary from the <a href="{{ url_for('pro') }}">Pro page</a>.
+  {% else %}
+    <strong>Free version.</strong> You can print a preview sheet. <a href="{{ url_for('pro') }}">Unlock Pro</a> for the full sheet, printable cards, and weekly summaries.
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Setup{% endblock %}
+{% block content %}
+<h2>Let's set up your day</h2>
+<p class="sub">Pick a ready-made list. You can change everything later in “Edit list”.</p>
+
+<form method="post" class="card">
+  <label>Your name (optional)<br><input name="name" placeholder="e.g. Mary" autocomplete="off"></label>
+
+  <fieldset>
+    <legend>Which list should we start with?</legend>
+    <label class="choice"><input type="radio" name="preset" value="full" checked> <span><strong>Full day</strong><br>Morning, afternoon and evening tasks</span></label>
+    <label class="choice"><input type="radio" name="preset" value="morning"> <span><strong>Morning only</strong><br>Getting up, medicines, breakfast</span></label>
+    <label class="choice"><input type="radio" name="preset" value="evening"> <span><strong>Evening only</strong><br>Medicines, a call, getting ready for bed</span></label>
+    <label class="choice"><input type="radio" name="preset" value="none"> <span><strong>Empty list</strong><br>I'll add my own tasks</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>How big should the text be?</legend>
+    <label class="choice"><input type="radio" name="font_size" value="large" checked> <span><strong>Large</strong></span></label>
+    <label class="choice"><input type="radio" name="font_size" value="xlarge"> <span><strong>Extra large</strong></span></label>
+    <label class="choice"><input type="radio" name="font_size" value="normal"> <span><strong>Normal</strong></span></label>
+  </fieldset>
+
+  <button class="btn primary big" type="submit">Finish setup &amp; show my list</button>
+</form>
+
+<p class="fine">Everything stays on this computer. There is no account and nothing is uploaded.</p>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Pro{% endblock %}
+{% block content %}
+<h2>Pro features</h2>
+
+<div class="banner {{ 'success' if pro else '' }}">
+  {% if pro %}
+    Pro is unlocked. Full sheets, printable cards, and weekly summaries are active.
+  {% else %}
+    You are on the Free plan. Paste a Pro license key below to unlock full sheets and summaries.
+  {% endif %}
+</div>
+
+<div class="two-col">
+  <form method="post" class="card">
+    <h3>License key</h3>
+    <p>Bought on Gumroad? Paste the key here. It is checked on this computer — no license server.</p>
+    <input name="license_key" placeholder="DM-PRO-..." value="">
+    <button class="btn primary" type="submit">Save settings</button>
+  </form>
+
+  <div class="card">
+    <h3>What Pro adds</h3>
+    <ul>
+      <li>Full printable daily sheet — every task, no preview limit</li>
+      <li>Printable task cards to keep by the door</li>
+      <li>Weekly summary email to a family member</li>
+      <li>12 months of updates</li>
+    </ul>
+    <p><a class="btn" href="{{ url_for('cards_pdf') }}">↓ Print task cards</a></p>
+  </div>
+</div>
+
+<form method="post" class="card">
+  <input type="hidden" name="action" value="save_email">
+  <h3>Weekly summary email</h3>
+  <p>Send a short note with the streak and the last 7 days. Only sent when you press the button.</p>
+  <label>Recipient email<br><input name="summary_email" value="{{ settings.summary_email }}" placeholder="family@example.com"></label>
+  <label>SMTP host<br><input name="smtp_host" value="{{ settings.smtp_host }}" placeholder="smtp.example.com"></label>
+  <div class="two-col tight">
+    <label>Port<br><input name="smtp_port" type="number" value="{{ settings.smtp_port or '587' }}"></label>
+    <label>From address<br><input name="smtp_from" value="{{ settings.smtp_from }}" placeholder="you@example.com"></label>
+  </div>
+  <label>Login user (optional)<br><input name="smtp_user" value="{{ settings.smtp_user }}"></label>
+  <label>Password (optional)<br><input name="smtp_password" type="password" value="{{ settings.smtp_password }}"></label>
+  <button class="btn primary" type="submit" name="test_summary" value="1">Save &amp; send a test summary</button>
+  <p class="fine">Nothing is stored anywhere except this computer.</p>
+</form>
+{% endblock %}

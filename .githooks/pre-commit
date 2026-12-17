@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Safety guard: stop license keys, secrets, databases and generated files from
+# ever being committed. This is the "one warning" enforced automatically.
+set -euo pipefail
+
+blocked_pattern='(^|/)(daymark-keys\.csv|\.env(\.[^/]*)?|[^/]*\.sqlite3|[^/]*\.csv)$|(^|/)\.venv/|(^|/)__pycache__/'
+
+blocked="$(git diff --cached --name-only | grep -E "$blocked_pattern" || true)"
+if [ -n "$blocked" ]; then
+  echo "WARNING: commit blocked. These files must never be published:" >&2
+  echo "$blocked" >&2
+  exit 1
+fi
+
+key_lines="$(git diff --cached -U0 | grep '^+' | grep -E 'DM-PRO-[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}' || true)"
+if [ -n "$key_lines" ]; then
+  echo "WARNING: commit blocked. A real-looking DM-PRO license key is staged." >&2
+  exit 1
+fi
+
+echo "Secret guard OK."
