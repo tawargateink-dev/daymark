@@ -7,7 +7,7 @@ Tick them off as you go. Print a sheet for the fridge. Email a gentle weekly sum
 to a family member. Everything stays on the computer — no account, no upload, no
 telemetry.
 
-- **Live site:** https://daymark-tau.vercel.app *(update after first deploy)*
+- **Live site:** https://daymark-rho-five.vercel.app
 - **Source code:** https://github.com/tawargateink-dev/daymark
 - **License:** MIT for the core. Optional Pro key ($19 once) unlocks printouts and summaries.
 
